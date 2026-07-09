@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>صمم باقتك</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Almarai:wght@400;700;800&display=swap');
+
+:root{
+  --purple:#7B4FC9; --purple-dark:#5B35A0; --purple-light:#EDE3FA;
+  --yellow:#F3D96B; --yellow-dark:#E0B93C; --green:#A4C13F; --green-dark:#7FA02A;
+  --white:#FFFFFF; --ink:#362250; --muted:#8B7CA8;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{font-family:'Almarai','Tajawal',sans-serif;background:linear-gradient(160deg,#FFFFFF 0%, var(--purple-light) 70%, #F6E9CE 100%);color:var(--ink);min-height:100vh;direction:rtl;-webkit-user-select:none;user-select:none;}
+#app{max-width:1100px;margin:0 auto;padding:20px 16px 60px;min-height:100vh;}
+h1,h2,h3{font-family:'Tajawal',sans-serif;margin:0;}
+button{font-family:inherit;cursor:pointer;border:none;}
+button:disabled{cursor:not-allowed;opacity:.45;}
+.btn{background:var(--purple);color:#fff;font-weight:800;font-size:16px;padding:14px 30px;border-radius:16px;box-shadow:0 8px 20px -8px rgba(123,79,201,.6);transition:transform .15s ease, box-shadow .15s ease;}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 24px -8px rgba(123,79,201,.7);}
+.btn.secondary{background:var(--white);color:var(--purple-dark);border:2px solid var(--purple);box-shadow:none;}
+.btn.yellow{background:var(--yellow);color:#5b4a13;box-shadow:0 8px 20px -8px rgba(224,185,60,.6);}
+.btn.green{background:var(--green);color:#2f3d10;box-shadow:0 8px 20px -8px rgba(127,160,42,.6);}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Tajawal',sans-serif;font-weight:800;font-size:13px;color:var(--purple-dark);background:var(--purple-light);padding:6px 14px;border-radius:999px;letter-spacing:.5px;}
+.card{background:#fff;border-radius:26px;box-shadow:0 20px 45px -20px rgba(91,53,160,.35);border:1px solid #EFE7FA;}
+
+.home-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:30px;}
+.logo-badge{width:110px;height:110px;border-radius:32px;background:conic-gradient(from 200deg, var(--purple), var(--yellow), var(--green), var(--purple));display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:0 20px 40px -14px rgba(123,79,201,.55);margin-bottom:18px;}
+.home-title{font-size:42px;font-weight:900;color:var(--purple-dark);}
+.home-sub{color:var(--muted);font-weight:700;margin-top:6px;font-size:16px;}
+.section-title{font-family:'Tajawal',sans-serif;font-weight:800;font-size:18px;color:var(--ink);margin:26px 0 12px;}
+.count-grid{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+.count-pill{width:86px;height:86px;border-radius:22px;background:#fff;border:2.5px solid var(--purple-light);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;color:var(--purple-dark);transition:all .15s;}
+.count-pill span.n{font-size:26px;}
+.count-pill span.l{font-size:11px;color:var(--muted);}
+.count-pill.active{background:var(--purple);border-color:var(--purple);color:#fff;}
+.count-pill.active span.l{color:#EDE3FA;}
+.count-pill:hover{transform:translateY(-3px);}
+.names-form{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;margin-top:6px;}
+.name-input-row{display:flex;align-items:center;gap:10px;background:#FBF8FF;border:2px solid var(--purple-light);border-radius:16px;padding:6px 6px 6px 16px;}
+.name-avatar{width:38px;height:38px;border-radius:12px;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-weight:900;color:#5b4a13;flex-shrink:0;}
+.name-input-row input{flex:1;border:none;background:transparent;outline:none;padding:12px 6px;font-size:15px;font-weight:700;color:var(--ink);font-family:inherit;text-align:right;-webkit-user-select:text;user-select:text;}
+
+.transition-wrap{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;}
+.pass-emoji{font-size:70px;}
+.transition-wrap h2{font-size:30px;color:var(--purple-dark);}
+
+.design-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+.turn-tag{display:flex;align-items:center;gap:10px;}
+.turn-tag .avatar{width:46px;height:46px;border-radius:14px;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;}
+.turn-tag .who{font-family:'Tajawal',sans-serif;}
+.turn-tag .who small{display:block;color:var(--muted);font-weight:700;font-size:12px;}
+.turn-tag .who b{font-size:19px;color:var(--ink);}
+.progress-dots{display:flex;gap:6px;}
+.progress-dots span{width:9px;height:9px;border-radius:50%;background:var(--purple-light);}
+.progress-dots span.done{background:var(--green);}
+.progress-dots span.now{background:var(--purple);}
+
+.design-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:start;}
+@media(max-width:880px){.design-grid{grid-template-columns:1fr;}}
+
+.stage-card{padding:18px;position:sticky;top:14px;}
+.stage-canvas{position:relative;width:100%;aspect-ratio:400/650;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 16%,#FBF8FF,#F1E9FC 75%);}
+.stageBg{position:absolute;inset:0;z-index:0;}
+.stageBg svg{width:100%;height:100%;display:block;}
+.stageOverlay{position:absolute;inset:0;}
+.stageFront{position:absolute;inset:0;z-index:1000;pointer-events:none;}
+.stageFront svg{width:100%;height:100%;display:block;}
+.drag-item{position:absolute;transform:translate(-50%,-50%);cursor:grab;touch-action:none;pointer-events:none;}
+.drag-item.dragging{cursor:grabbing;}
+.drag-item svg{display:block;pointer-events:none;}
+.drag-item svg *{pointer-events:visiblePainted;}
+.del-badge{position:absolute;top:-10px;right:-10px;width:24px;height:24px;border-radius:50%;background:#D96B6B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;box-shadow:0 3px 8px rgba(0,0,0,.25);z-index:2200;cursor:pointer;pointer-events:auto;}
+.trash-zone{position:absolute;left:10px;top:10px;width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid var(--purple-light);display:flex;align-items:center;justify-content:center;font-size:19px;z-index:2300;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.15);transition:all .15s;}
+.trash-zone.hover{background:#FDEAEA;border-color:#D96B6B;transform:scale(1.12);}
+
+.panel{padding:20px;margin-bottom:16px;}
+.panel h3{font-size:15px;color:var(--purple-dark);display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+.panel h3 .num{width:24px;height:24px;border-radius:8px;background:var(--purple-light);color:var(--purple-dark);display:inline-flex;align-items:center;justify-content:center;font-size:12px;}
+.panel h3 .sub{font-size:11px;color:var(--muted);font-weight:700;margin-right:auto;}
+.choice-row{display:flex;gap:10px;flex-wrap:wrap;}
+.chip{padding:9px 16px;border-radius:12px;border:2px solid var(--purple-light);background:#fff;font-weight:700;font-size:13.5px;color:var(--ink);display:flex;align-items:center;gap:6px;transition:all .12s;}
+.chip:hover{border-color:var(--purple);}
+.chip.active{background:var(--purple);border-color:var(--purple);color:#fff;}
+.chip.container-type{padding:14px 22px;font-size:15px;}
+.chip.dot{padding:8px 14px;}
+.color-dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(0,0,0,.12);}
+.shape-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+@media(max-width:520px){.shape-grid{grid-template-columns:repeat(2,1fr);}}
+.shape-tile{border:2px solid var(--purple-light);border-radius:14px;padding:10px 6px 8px;text-align:center;background:#fff;font-size:12px;font-weight:700;color:var(--ink);}
+.shape-tile .icon{font-size:24px;display:block;margin-bottom:4px;}
+.shape-tile.active{border-color:var(--purple);background:var(--purple-light);}
+.flower-block{border:2px solid var(--purple-light);border-radius:14px;padding:10px 12px;margin-bottom:8px;}
+.flower-block.selected{border-color:var(--yellow-dark);background:#FFFBEF;}
+.flower-block .fhead{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.flower-colors{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.mini-stepper{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.mini-stepper button{width:27px;height:27px;border-radius:50%;background:var(--purple-light);color:var(--purple-dark);font-weight:900;font-size:15px;}
+.mini-stepper button:hover{background:var(--purple);color:#fff;}
+.mini-stepper span{font-weight:900;color:var(--purple-dark);min-width:16px;text-align:center;font-size:14px;}
+.hint{font-size:12px;color:var(--muted);margin-top:8px;font-weight:700;}
+.green-group{margin-bottom:12px;}
+.green-group:last-child{margin-bottom:0;}
+.green-group-title{font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px;}
+.finish-bar{display:flex;justify-content:flex-end;gap:10px;margin-top:6px;}
+
+.center-wrap{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;}
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px;}
+.bouquet-card{padding:14px;text-align:center;}
+.bouquet-card svg{width:100%;height:auto;display:block;}
+.thumb-wrap{width:60px;flex-shrink:0;}
+.thumb-wrap svg{width:100%;height:auto;display:block;}
+.bouquet-card .pname{font-family:'Tajawal',sans-serif;font-weight:800;color:var(--purple-dark);margin-top:8px;font-size:15px;}
+.bouquet-card .bname{font-size:12px;color:var(--muted);font-weight:700;}
+.bouquet-card.votable{cursor:pointer;border:2.5px solid transparent;transition:all .15s;}
+.bouquet-card.votable:hover{border-color:var(--yellow-dark);transform:translateY(-4px);}
+.rank-row{display:flex;align-items:center;gap:16px;background:#fff;border-radius:18px;padding:14px 20px;box-shadow:0 10px 24px -14px rgba(91,53,160,.3);margin-bottom:12px;width:100%;max-width:520px;}
+.rank-row .medal{font-size:30px;width:44px;text-align:center;}
+.rank-row .rinfo{flex:1;text-align:right;}
+.rank-row .rinfo b{font-family:'Tajawal',sans-serif;font-size:17px;}
+.rank-row .rinfo small{display:block;color:var(--muted);font-weight:700;}
+.rank-row .votes{font-weight:900;color:var(--purple-dark);font-size:18px;}
+.results-list{width:100%;display:flex;flex-direction:column;align-items:center;margin-top:10px;}
+.confetti{position:fixed;top:-20px;border-radius:2px;pointer-events:none;animation:fall linear forwards;z-index:5;}
+@keyframes fall{to{transform:translateY(105vh) rotate(400deg);opacity:.3;}}
+.footer-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ================= COORDINATE SYSTEM ================= */
+/* generous viewBox so nothing clips at the top when dragged high */
+const VB_X0=0, VB_Y0=-110, VB_W=400, VB_H=650;
+function toPx(xPct,yPct){ return {x:xPct/100*VB_W, y:VB_Y0+yPct/100*VB_H}; }
+function toPct(xPx,yPx){ return {x:xPx/VB_W*100, y:(yPx-VB_Y0)/VB_H*100}; }
+/* icon "world size" boxes — sizing the live drag icons as a % of the SAME world units as
+   the final canvas ensures what you see while designing exactly matches the final result */
+const BLOOM_ICON_VB = 105, GREEN_ICON_VBW = 130, GREEN_ICON_VBH = 170, RIBBON_ICON_VBW = 180, RIBBON_ICON_VBH = 310;
+function pctW(v){ return (v/VB_W*100).toFixed(3); }
+function pctH(v){ return (v/VB_H*100).toFixed(3); }
+
+/* ================= DATA ================= */
+const COLOR_PALETTE = [
+  {id:'white', label:'أبيض', hex:'#FFFFFF'}, {id:'black', label:'أسود', hex:'#2E2A33'},
+  {id:'pink', label:'وردي', hex:'#EFA0BE'}, {id:'red', label:'أحمر', hex:'#D8455B'},
+  {id:'blue', label:'أزرق', hex:'#6E9BD1'}, {id:'purple', label:'بنفسجي', hex:'#7B4FC9'},
+  {id:'gold', label:'ذهبي', hex:'#D4A93B'}, {id:'silver', label:'فضي', hex:'#C3C6CC'},
+  {id:'yellow', label:'أصفر', hex:'#F3D96B'}, {id:'green', label:'أخضر', hex:'#7FA02A'},
+];
+const VASE_SHAPES = [
+  {id:'glass', label:'زجاج شفاف', icon:'🫙', fill:'#CFE7EE', stroke:'#8FB9C6', opacity:.5},
+  {id:'ceramic', label:'سيراميك أبيض', icon:'🏺', fill:'#FFFFFF', stroke:'#C9BEDD', opacity:1},
+  {id:'gold', label:'فازة ذهبية', icon:'🏆', fill:'url(#goldGrad)', stroke:'#B8860B', opacity:1},
+  {id:'wood', label:'فازة خشبية', icon:'🪵', fill:'url(#woodGrad)', stroke:'#6B4423', opacity:1},
+];
+const WRAP_SHAPES = [
+  {id:'scallopWide', label:'كلاسيكي مضلّع عريض', icon:'🌸'},
+  {id:'fanAsym', label:'نجمة متداخلة', icon:'🎇'},
+  {id:'scallopOpen', label:'صدفة مفتوحة', icon:'🐚'},
+  {id:'fanDense', label:'نجمة كثيفة', icon:'✨'},
+];
+const WRAP_GEOM = {
+  scallopWide:{tieY:252, topY:150}, fanAsym:{tieY:250, topY:128},
+  scallopOpen:{tieY:255, topY:185}, fanDense:{tieY:248, topY:118},
+};
+const FLOWER_TYPES = [
+  {id:'rose', label:'ورد جوري', spiral:true, petals:22, len:30, wid:13},
+  {id:'tulip', label:'توليب', petals:6, len:32, wid:13, layers:1, cup:true},
+  {id:'sunflower', label:'عباد الشمس', petals:18, len:30, wid:8, layers:1, centerOverride:'#6B4423', centerSize:13},
+  {id:'lily', label:'زنبق', petals:6, len:38, wid:11, layers:1, star:true},
+  {id:'orchid', label:'أوركيد', petals:5, len:28, wid:15, layers:1, lip:true},
+  {id:'peony', label:'بيوني', spiral:true, petals:26, len:22, wid:16},
+  {id:'daisy', label:'أقحوان', petals:16, len:26, wid:6, layers:1, centerOverride:'#E0B93C', centerSize:10},
+  {id:'lavender', label:'لافندر', spike:true},
+  {id:'camellia', label:'كاميليا', spiral:true, petals:18, len:22, wid:15},
+  {id:'carnation', label:'قرنفل', spiral:true, petals:30, len:16, wid:8, ruffle:true},
+];
+const GREENERY = [
+  // يوكالبتوس
+  {id:'eu3', group:'يوكالبتوس', label:'فرعي كثيف', icon:'🌿', batch:2, r:'denseBranch', leafR:6, branches:3, leavesPerBranch:5, color:'#6E9B6A'},
+  {id:'eu4', group:'يوكالبتوس', label:'أوراق صغيرة', icon:'🌿', batch:3, r:'roundLeafStem', leafR:5, count:11, spacing:9, color:'#9FB9A0', stemLen:100},
+  {id:'eu5', group:'يوكالبتوس', label:'أوراق طويلة', icon:'🌿', batch:2, r:'ovalLeafStem', leafRx:5, leafRy:14, count:7, spacing:15, color:'#7C9B78', stemLen:110},
+  {id:'eu6', group:'يوكالبتوس', label:'رمادي فاتح', icon:'🌿', batch:2, r:'roundLeafStem', leafR:9, count:7, spacing:15, color:'#B9C6B0', stemLen:105},
+  // جبسوفيلا
+  {id:'gy1', group:'جبسوفيلا', label:'كثيفة', icon:'☁️', batch:1, r:'dotCluster', count:26, spread:36},
+  {id:'gy2', group:'جبسوفيلا', label:'متفرعة', icon:'☁️', batch:1, r:'multiBranchDots', branches:4, dotsPer:6},
+  {id:'gy3', group:'جبسوفيلا', label:'دائرية', icon:'☁️', batch:1, r:'domeDots', count:30, spread:40},
+  {id:'gy4', group:'جبسوفيلا', label:'طويلة', icon:'☁️', batch:1, r:'tallDots', count:20, height:90},
+  {id:'gy5', group:'جبسوفيلا', label:'خفيفة', icon:'☁️', batch:1, r:'sparseDots', count:10, spread:30},
+  // أوراق وأغصان
+  {id:'lf1', group:'أوراق وأغصان', label:'أوراق خضراء عريضة', icon:'🍃', batch:3, r:'ovalLeafStem', leafRx:11, leafRy:16, count:4, spacing:20, color:'#6FAE3E', stemLen:70},
+  {id:'lf2', group:'أوراق وأغصان', label:'أوراق رفيعة', icon:'🍃', batch:3, r:'ovalLeafStem', leafRx:4, leafRy:14, count:6, spacing:14, color:'#7FBE4A', stemLen:90},
+  {id:'lf3', group:'أوراق وأغصان', label:'راسكس', icon:'🍃', batch:2, r:'ruscus', leafLen:16, count:9, color:'#4F7A3A'},
+  {id:'lf4', group:'أوراق وأغصان', label:'أغصان منحنية', icon:'🪵', batch:3, r:'bareBranch', color:'#8A6A46'},
+  {id:'lf5', group:'أوراق وأغصان', label:'سنابل قمح', icon:'🌾', batch:3, r:'wheat', color:'#D9B84A'},
+  {id:'lf6', group:'أوراق وأغصان', label:'لافندر أرجواني', icon:'💜', batch:3, r:'lavenderSprig', color:'#8B6FC9'},
+  {id:'lf7', group:'أوراق وأغصان', label:'أستيلب وردي', icon:'🌸', batch:2, r:'plume', color:'#E39BB8'},
+  {id:'lf8', group:'أوراق وأغصان', label:'سرخس أخضر', icon:'🌿', batch:2, r:'fern', color:'#4F8B3F'},
+];
+const GREENERY_GROUPS = ['يوكالبتوس','جبسوفيلا','أوراق وأغصان'];
+const RIBBON_SHAPES = [
+  {id:'bow1', label:'كلاسيكية'}, {id:'bow2', label:'كبيرة مستديرة'},
+  {id:'bow4', label:'شريط طويل معلق'},
+  {id:'bow5', label:'متموجة متدلية'},
+  {id:'bow7', label:'أطراف مدببة طويلة'}, {id:'bow8', label:'مطوية أنيقة'},
+  {id:'bow11', label:'خيوط رقيقة'},
+  {id:'bow13', label:'صغيرة أنيقة'}, {id:'bow14', label:'خيطان بخرزة'},
+  {id:'bow15', label:'قلب'}, {id:'bow16', label:'أطراف مهدبة'},
+  {id:'bow17', label:'مجدولة'}, {id:'bow18', label:'وردة فقط'},
+];
+const MEDALS = ['🥇','🥈','🥉','🏅'];
+/* depth is derived from where the user places the item: lower in the cluster = closer
+   to the viewer = drawn in front. Only the ribbon gets a fixed front layer. */
+function itemZ(kind, y){
+  if(kind==='ribbon') return 1200;
+  return Math.max(1, Math.round(y*10)); // flowers & greenery interleave naturally by vertical position, always above stems
+}
+
+/* ================= STATE ================= */
+function freshDesign(){
+  return {
+    containerType:null, vaseShape:null, wrapShape:null, wrapColor:null,
+    flowers:{}, flowerInstances:[],
+    greenery:{}, greeneryInstances:[],
+    ribbonShape:null, ribbonColor:null, ribbonPos:null,
+    _iid:1
+  };
+}
+let S = {
+  screen:'home', playerCount:0, players:[], currentIndex:0,
+  currentDesign:freshDesign(), currentVoterIndex:0, votes:{}, selectedItem:null,
+};
+let stageAnchor = {cx:200, tieY:250};
+
+function esc(s){ return (s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function hashStr(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}return ()=>{h=Math.imul(h^(h>>>16),2246822507);h=Math.imul(h^(h>>>13),3266489909);return ((h^=h>>>16)>>>0)/4294967296;};}
+function colorHex(id){ return (COLOR_PALETTE.find(c=>c.id===id)||{}).hex||'#D8455B'; }
+function shade(hex,amt){
+  try{
+    let c=hex.replace('#','');
+    if(c.length===3) c=c.split('').map(x=>x+x).join('');
+    const r=Math.min(255,Math.max(0,parseInt(c.substr(0,2),16)+amt));
+    const g=Math.min(255,Math.max(0,parseInt(c.substr(2,2),16)+amt));
+    const b=Math.min(255,Math.max(0,parseInt(c.substr(4,2),16)+amt));
+    return `rgb(${r},${g},${b})`;
+  }catch(e){return hex;}
+}
+function nextId(d){ return 'e'+(d._iid++); }
+
+/* ================= ANCHOR / GEOMETRY ================= */
+function getAnchor(design){
+  if(design.containerType==='vase') return {cx:200, tieY:222, clusterBaseY:222-14, ribbonY:224};
+  if(design.containerType==='wrap'){
+    const g = WRAP_GEOM[design.wrapShape] || {tieY:250, topY:150};
+    return {cx:200, tieY:g.tieY, clusterBaseY:g.topY-8, ribbonY:g.tieY+28};
+  }
+  return {cx:200, tieY:250, clusterBaseY:220, ribbonY:260};
+}
+function stemPathD(tieX,tieY,fx,fy){
+  const mx=(tieX+fx)/2, my=(tieY+fy)/2+16;
+  return `M${fx.toFixed(1)},${fy.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${tieX},${tieY}`;
+}
+
+/* ================= FLOWER RENDERING ================= */
+function typeById(id){ return FLOWER_TYPES.find(t=>t.id===id); }
+function petalPath(len,wid){
+  return `M0,0 C${-wid},${-len*0.32} ${-wid*0.62},${-len*0.82} 0,${-len} C${wid*0.62},${-len*0.82} ${wid},${-len*0.32} 0,0 Z`;
+}
+function bloomSVG(cx,cy,size,hex,typeId,rand){
+  const t = typeById(typeId) || FLOWER_TYPES[0];
+  const s = size/40;
+  const strokeCol = (hex.toUpperCase()==='#FFFFFF') ? '#DCD3EE' : 'rgba(60,40,80,.22)';
+  let g = `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s.toFixed(2)})" filter="url(#softShadow)">`;
+  if(t.spike){
+    g += `<line x1="0" y1="8" x2="0" y2="-46" stroke="#7FA02A" stroke-width="3"/>`;
+    for(let i=0;i<7;i++){
+      const yy=-4-i*6.2, xo=(i%2?4:-4);
+      g+=`<path d="${petalPath(9,5)}" fill="${hex}" stroke="${strokeCol}" stroke-width="1" transform="translate(${xo},${yy}) rotate(${xo>0?60:-60})"/>`;
+    }
+    g+='</g>'; return g;
+  }
+  if(t.spiral){
+    const N=t.petals;
+    for(let i=N-1;i>=0;i--){
+      const frac=i/(N-1), radius=frac*t.len*0.5;
+      const ang=i*137.508+(t.ruffle?(rand()-.5)*10:0);
+      const len=t.len*(0.4+0.6*frac), wid=t.wid*(0.42+0.58*frac);
+      const px=Math.cos((ang-90)*Math.PI/180)*radius, py=Math.sin((ang-90)*Math.PI/180)*radius;
+      const petalD=petalPath(len,wid);
+      const petalFill = frac>0.82 ? shade(hex, hex.toUpperCase()==='#FFFFFF'?-10:12) : hex;
+      g+=`<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${ang.toFixed(1)})">
+            <path d="${petalD}" fill="${shade(hex,-16)}" transform="translate(1.1,1.1)"/>
+            <path d="${petalD}" fill="${petalFill}" stroke="${strokeCol}" stroke-width="0.8"/>
+          </g>`;
+    }
+    g += `<ellipse cx="${-t.len*0.28}" cy="${-t.len*0.42}" rx="${t.len*0.34}" ry="${t.len*0.2}" fill="#FFFFFF" opacity=".16"/>`;
+    g+='</g>'; return g;
+  }
+  const petals=t.petals, len=t.len, wid=t.wid, layerCount=t.layers||1, petalD=petalPath(len,wid);
+  for(let L=0;L<layerCount;L++){
+    const scaleL=1-L*0.34, rotOff=L*(360/petals/2);
+    let arcSpan=360, arcStart=0;
+    if(t.cup){ arcSpan=250; arcStart=-125; }
+    for(let i=0;i<petals;i++){
+      let ang = t.cup ? arcStart+(arcSpan/(petals-1))*i+rotOff : (360/petals)*i+rotOff;
+      if(t.ruffle) ang += (rand()-.5)*9;
+      const jitter = t.ruffle ? 0.9+rand()*0.25 : 1;
+      let fillUse = hex;
+      if(t.lip && i===Math.floor(petals/2)) fillUse = shade(hex, hex.toUpperCase()==='#FFFFFF'? -25 : 60);
+      g+=`<g transform="rotate(${ang.toFixed(1)}) scale(${(scaleL*jitter).toFixed(2)})" opacity="${0.97-L*0.05}">
+            <path d="${petalD}" fill="${shade(fillUse,-14)}" transform="translate(1.2,1.2)"/>
+            <path d="${petalD}" fill="${fillUse}" stroke="${strokeCol}" stroke-width="1"/>
+          </g>`;
+    }
+  }
+  const cSize=t.centerSize||7, cFill=t.centerOverride||shade(hex,-55);
+  g+=`<circle cx="0" cy="0" r="${cSize+2}" fill="${shade(cFill,20)}" opacity=".5"/>`;
+  g+=`<circle cx="0" cy="0" r="${cSize}" fill="${cFill}" stroke="rgba(0,0,0,.15)" stroke-width="1"/>`;
+  g+=`<ellipse cx="${-len*0.3}" cy="${-len*0.45}" rx="${len*0.3}" ry="${len*0.18}" fill="#FFFFFF" opacity=".12"/>`;
+  g+='</g>'; return g;
+}
+function standaloneBloomIcon(typeId,colorId,rand,scale){
+  return `<svg viewBox="-${BLOOM_ICON_VB} -${BLOOM_ICON_VB} ${BLOOM_ICON_VB*2} ${BLOOM_ICON_VB*2}" style="width:100%;height:100%;display:block;">${bloomSVG(0,0,47*(scale||1),colorHex(colorId),typeId,rand)}</svg>`;
+}
+
+/* ---- cluster layout for new flower instances ---- */
+const CLUSTER_SLOTS = [
+  {x:0,   y:-15, s:0.98}, {x:-15, y:-29, s:0.92}, {x:17,  y:-31, s:0.9 },
+  {x:-38, y:-6,  s:0.86}, {x:40,  y:-3,  s:0.86}, {x:-21, y:-50, s:0.82},
+  {x:24,  y:-52, s:0.82}, {x:0,   y:-66, s:0.78}, {x:-54, y:-30, s:0.74},
+  {x:57,  y:-27, s:0.74},
+];
+function extraClusterSlot(i, rand){
+  const ang=rand()*Math.PI*2, r=44+rand()*22;
+  return {x:Math.cos(ang)*r, y:-26-rand()*32, s:0.68+rand()*0.12};
+}
+function defaultFlowerPos(design, idx, rand){
+  const a=getAnchor(design);
+  const slot = idx<CLUSTER_SLOTS.length ? CLUSTER_SLOTS[idx] : extraClusterSlot(idx,rand);
+  const px=a.cx+slot.x, py=a.clusterBaseY+slot.y;
+  const pct = toPct(px,py);
+  return {x:pct.x, y:pct.y, scale:slot.s};
+}
+/* each flower TYPE has its own independent color + count */
+function regenerateFlowerInstances(d){
+  d.flowerInstances = d.flowerInstances.filter(inst=>d.flowers[inst.typeId]!==undefined);
+  Object.entries(d.flowers).forEach(([typeId,info])=>{
+    d.flowerInstances.filter(inst=>inst.typeId===typeId).forEach(inst=>{ inst.colorId = info.colorId; });
+    let existing = d.flowerInstances.filter(inst=>inst.typeId===typeId);
+    if(existing.length > info.count){
+      let removeN = existing.length - info.count;
+      for(let i=d.flowerInstances.length-1; i>=0 && removeN>0; i--){
+        if(d.flowerInstances[i].typeId===typeId){ d.flowerInstances.splice(i,1); removeN--; }
+      }
+    } else if(existing.length < info.count){
+      const need = info.count - existing.length;
+      const rand = hashStr('grow'+typeId+existing.length+info.count+d.flowerInstances.length);
+      for(let k=0;k<need;k++){
+        const idx = d.flowerInstances.length;
+        const pos = defaultFlowerPos(d, idx, rand);
+        d.flowerInstances.push({id:nextId(d), typeId, colorId:info.colorId, x:pos.x, y:pos.y, scale:pos.scale});
+      }
+    }
+  });
+}
+
+/* ---- greenery ---- */
+function greeneryItem(id){ return GREENERY.find(g=>g.id===id); }
+function greeneryIconInner(id, rand){
+  const p = greeneryItem(id); if(!p) return '';
+  const dark = shade(p.color||'#7FA070', -30);
+  if(p.r==='roundLeafStem'){
+    let s=`<line x1="0" y1="10" x2="0" y2="${-p.stemLen}" stroke="${dark}" stroke-width="2.4"/>`;
+    for(let k=0;k<p.count;k++){ const yy=4-k*p.spacing, xo=(k%2? p.leafR+3 : -(p.leafR+3)); s+=`<circle cx="${xo}" cy="${yy}" r="${p.leafR}" fill="${p.color}" stroke="${dark}" stroke-width=".8"/>`; }
+    return s;
+  }
+  if(p.r==='ovalLeafStem'){
+    let s=`<line x1="0" y1="10" x2="0" y2="${-p.stemLen}" stroke="${dark}" stroke-width="2.2"/>`;
+    for(let k=0;k<p.count;k++){
+      const yy=6-k*p.spacing, ang=(k%2?32:-32);
+      s+=`<ellipse cx="${(k%2?p.leafRy*0.5:-p.leafRy*0.5)}" cy="${yy}" rx="${p.leafRx}" ry="${p.leafRy}" fill="${p.color}" stroke="${dark}" stroke-width=".8" transform="rotate(${ang},${(k%2?p.leafRy*0.5:-p.leafRy*0.5)},${yy})"/>`;
+    }
+    return s;
+  }
+  if(p.r==='denseBranch'){
+    let s='';
+    for(let b=0;b<p.branches;b++){
+      const ang=-36+b*36;
+      let br=`<line x1="0" y1="8" x2="0" y2="-62" stroke="${dark}" stroke-width="2"/>`;
+      for(let k=0;k<p.leavesPerBranch;k++){ const yy=2-k*11, xo=(k%2?p.leafR+2:-(p.leafR+2)); br+=`<circle cx="${xo}" cy="${yy}" r="${p.leafR}" fill="${p.color}" stroke="${dark}" stroke-width=".7"/>`; }
+      s+=`<g transform="rotate(${ang*0.5})">${br}</g>`;
+    }
+    return s;
+  }
+  if(p.r==='ruscus'){
+    let s=`<line x1="0" y1="10" x2="0" y2="-92" stroke="${dark}" stroke-width="2.2"/>`;
+    for(let k=0;k<p.count;k++){
+      const yy=4-k*10, side=(k%2?1:-1), ang=side*48;
+      s+=`<path d="M0,${yy} C${side*3},${yy-4} ${side*p.leafLen*0.7},${yy-p.leafLen*0.5} ${side*p.leafLen},${yy-p.leafLen*0.7} C${side*p.leafLen*0.6},${yy-p.leafLen*0.3} ${side*4},${yy-2} 0,${yy} Z" fill="${p.color}" stroke="${dark}" stroke-width=".7" transform="rotate(${ang*0.15},0,${yy})"/>`;
+    }
+    return s;
+  }
+  if(p.r==='bareBranch'){
+    let s=`<path d="M0,10 Q16,-40 4,-90" stroke="${p.color}" stroke-width="2.2" fill="none"/>`;
+    for(let k=0;k<4;k++){ const t=k/4, yy=10-t*95, xo=Math.sin(t*3)*10; s+=`<ellipse cx="${xo.toFixed(1)}" cy="${yy.toFixed(1)}" rx="4" ry="7" fill="${shade(p.color,40)}" stroke="${dark}" stroke-width="0.8" transform="rotate(${xo>0?35:-35},${xo.toFixed(1)},${yy.toFixed(1)})"/>`; }
+    return s;
+  }
+  if(p.r==='wheat'){
+    let s=`<line x1="0" y1="10" x2="0" y2="-78" stroke="${p.color}" stroke-width="2.5"/>`;
+    for(let k=0;k<7;k++){ const yy=-78+k*8; s+=`<ellipse cx="-5" cy="${yy}" rx="4" ry="6.5" fill="${shade(p.color,10)}" transform="rotate(-25,-5,${yy})"/><ellipse cx="5" cy="${yy}" rx="4" ry="6.5" fill="${shade(p.color,10)}" transform="rotate(25,5,${yy})"/>`; }
+    return s;
+  }
+  if(p.r==='lavenderSprig'){
+    let s='';
+    for(let b=-1;b<=1;b++){
+      const bx=b*10, len=76-Math.abs(b)*14;
+      let br=`<line x1="${bx}" y1="10" x2="${bx}" y2="${-len}" stroke="#7FA02A" stroke-width="1.8"/>`;
+      for(let k=0;k<7;k++){ const yy=-len+8+k*7; br+=`<ellipse cx="${bx+(k%2?3:-3)}" cy="${yy}" rx="3.4" ry="4" fill="${p.color}" stroke="${dark}" stroke-width=".6"/>`; }
+      s+=br;
+    }
+    return s;
+  }
+  if(p.r==='plume'){
+    let s=`<path d="M0,10 Q4,-40 0,-88" stroke="${shade(p.color,-20)}" stroke-width="2" fill="none"/>`;
+    for(let k=0;k<22;k++){ const t=k/22, yy=4-t*90, spread=6*(1-t*0.4), xo=(k%2?spread:-spread)*(0.4+rand()*0.6); s+=`<ellipse cx="${xo.toFixed(1)}" cy="${yy.toFixed(1)}" rx="2.6" ry="4.2" fill="${p.color}" opacity=".88" transform="rotate(${xo>0?50:-50},${xo.toFixed(1)},${yy.toFixed(1)})"/>`; }
+    return s;
+  }
+  if(p.r==='fern'){
+    let s=`<path d="M0,10 Q2,-45 0,-100" stroke="${dark}" stroke-width="1.8" fill="none"/>`;
+    for(let k=0;k<10;k++){
+      const t=k/10, yy=4-t*96, side_len=13*(1-t*0.5);
+      s+=`<path d="M0,${yy} Q${side_len*0.6},${yy-3} ${side_len},${yy+2} Q${side_len*0.5},${yy+4} 0,${yy} Z" fill="${p.color}" stroke="${dark}" stroke-width=".5"/>`;
+      s+=`<path d="M0,${yy} Q${-side_len*0.6},${yy-3} ${-side_len},${yy+2} Q${-side_len*0.5},${yy+4} 0,${yy} Z" fill="${p.color}" stroke="${dark}" stroke-width=".5"/>`;
+    }
+    return s;
+  }
+  if(p.r==='dotCluster'){
+    let s='';
+    for(let i=0;i<p.count;i++){ const a=rand()*Math.PI*2, r=rand()*p.spread; s+=`<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(-24+Math.sin(a)*r*0.7).toFixed(1)}" r="3" fill="#FFFFFF" stroke="#E7DFF5" stroke-width="1"/>`; }
+    return s;
+  }
+  if(p.r==='domeDots'){
+    let s='';
+    for(let i=0;i<p.count;i++){ const a=Math.PI+rand()*Math.PI, r=rand()*p.spread; s+=`<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(-30-Math.abs(Math.sin(a))*r*0.9).toFixed(1)}" r="3" fill="#FFFFFF" stroke="#E7DFF5" stroke-width="1"/>`; }
+    return s;
+  }
+  if(p.r==='tallDots'){
+    let s=`<line x1="0" y1="10" x2="0" y2="${-p.height}" stroke="#B7C9A8" stroke-width="1.4"/>`;
+    for(let i=0;i<p.count;i++){ const yy=6-rand()*p.height, xo=(rand()-0.5)*24; s+=`<circle cx="${xo.toFixed(1)}" cy="${yy.toFixed(1)}" r="3" fill="#FFFFFF" stroke="#E7DFF5" stroke-width="1"/>`; }
+    return s;
+  }
+  if(p.r==='sparseDots'){
+    let s='';
+    for(let i=0;i<p.count;i++){ const a=rand()*Math.PI*2, r=rand()*p.spread; s+=`<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(-22+Math.sin(a)*r*0.6).toFixed(1)}" r="2.6" fill="#FFFFFF" stroke="#E7DFF5" stroke-width="1"/>`; }
+    return s;
+  }
+  if(p.r==='multiBranchDots'){
+    let s='';
+    for(let b=0;b<p.branches;b++){
+      const ang=(b/p.branches)*360, bx=Math.cos((ang-90)*Math.PI/180)*20, by=-20+Math.sin((ang-90)*Math.PI/180)*14;
+      s+=`<line x1="0" y1="6" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="#B7C9A8" stroke-width="1.2"/>`;
+      for(let d=0;d<p.dotsPer;d++){ const t=(d+1)/p.dotsPer; s+=`<circle cx="${(bx*t+(rand()-0.5)*8).toFixed(1)}" cy="${(by*t+(rand()-0.5)*8).toFixed(1)}" r="2.8" fill="#FFFFFF" stroke="#E7DFF5" stroke-width="1"/>`; }
+    }
+    return s;
+  }
+  return '';
+}
+function standaloneGreeneryIcon(id, rand){
+  return `<svg viewBox="-${GREEN_ICON_VBW/2} -${GREEN_ICON_VBH-20} ${GREEN_ICON_VBW} ${GREEN_ICON_VBH}" style="width:100%;height:100%;display:block;">${greeneryIconInner(id,rand)}</svg>`;
+}
+function defaultGreeneryPositions(design, id){
+  const a=getAnchor(design), cx=a.cx, baseY=a.clusterBaseY, pts=[];
+  const item = greeneryItem(id);
+  const n = item? item.batch : 2;
+  for(let i=0;i<n;i++){
+    const ang = -70+(i/(Math.max(n-1,1)))*140;
+    const dx = Math.cos((ang-90)*Math.PI/180)*(12+i*4);
+    const dy = -12+Math.sin((ang-90)*Math.PI/180)*6 - i*3;
+    pts.push(toPct(cx+dx, baseY+dy));
+  }
+  return pts;
+}
+
+/* ---- container: vase / paper wrap with a closed handle ---- */
+function defsBlock(){
+  return `<defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F3D46B"/><stop offset="55%" stop-color="#C9982B"/><stop offset="100%" stop-color="#8C6A1D"/></linearGradient>
+    <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A9764C"/><stop offset="100%" stop-color="#6B4423"/></linearGradient>
+    <filter id="softShadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#3A2A55" flood-opacity="0.18"/></filter>
+  </defs>`;
+}
+function vaseSVG(design){
+  const c = VASE_SHAPES.find(v=>v.id===design.vaseShape); if(!c) return '';
+  let svg=`<path d="M162,240 C162,218 168,208 180,208 L220,208 C232,208 238,218 238,240 L254,455 C254,478 226,490 200,490 C174,490 146,478 146,455 Z" fill="${c.fill}" stroke="${c.stroke}" stroke-width="3" opacity="${c.opacity}"/>`;
+  svg+=`<path d="M162,240 C162,218 168,208 180,208 L220,208 C232,208 238,218 238,240 Z" fill="rgba(255,255,255,.18)"/>`;
+  if(c.id==='ceramic') svg+=`<circle cx="178" cy="330" r="4" fill="#E8DEF7"/><circle cx="224" cy="360" r="3" fill="#E8DEF7"/><circle cx="200" cy="400" r="5" fill="#E8DEF7"/>`;
+  if(c.id==='wood') for(let i=0;i<4;i++) svg+=`<path d="M${168+i*20},225 Q${172+i*20},350 ${168+i*20},480" stroke="rgba(0,0,0,.14)" fill="none" stroke-width="2"/>`;
+  return svg;
+}
+function scallopCone(cx,tieY,topY,leftX,rightX,scallops,bump,fill,stroke){
+  const width = rightX-leftX;
+  let d = `M${cx},${tieY} C${cx-16},${tieY-42} ${leftX+10},${topY+66} ${leftX},${topY} `;
+  for(let i=0;i<scallops;i++){
+    const xa = leftX + (width/scallops)*i;
+    const xm = leftX + (width/scallops)*(i+0.5);
+    const xb = leftX + (width/scallops)*(i+1);
+    d += `Q${xm},${topY-bump} ${xb},${topY} `;
+  }
+  d += `C${rightX-10},${topY+66} ${cx+16},${tieY-42} ${cx},${tieY} Z`;
+  let svg = `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>`;
+  for(let i=-4;i<=4;i++){
+    const x=cx+i*((rightX-leftX)/11);
+    svg += `<line x1="${x.toFixed(1)}" y1="${topY+40}" x2="${cx+i*8}" y2="${tieY-6}" stroke="${stroke}" stroke-width="1" opacity=".22"/>`;
+  }
+  return svg;
+}
+function fanWrap(cx,tieY,topY,count,panelWidth,spreadDeg,fill,stroke){
+  let s='';
+  const reach = tieY-topY;
+  for(let i=0;i<count;i++){
+    const t = count===1?0:(i/(count-1))-0.5;
+    const ang = t*spreadDeg, rad = ang*Math.PI/180;
+    const tipX = cx + Math.sin(rad)*panelWidth;
+    const tipY = topY + (1-Math.cos(rad))*reach*0.5;
+    const baseHalf = 15;
+    const panelShade = (i%2===0)? shade(fill,12) : shade(fill,-8);
+    s += `<path d="M${cx-baseHalf*0.6},${tieY} C${cx-baseHalf},${tieY-reach*0.5} ${tipX-10},${tipY+reach*0.35} ${tipX},${tipY} C${tipX+8},${tipY+reach*0.25} ${cx+baseHalf*0.4},${tieY-reach*0.46} ${cx+baseHalf*0.2},${tieY} Z" fill="${panelShade}" stroke="${stroke}" stroke-width="1.4"/>`;
+  }
+  return s;
+}
+function pleatedSkirt(cx,tieY,fill,stroke){
+  const topY=tieY-32, leftX=cx-44, rightX=cx+44;
+  let s = `<path d="M${cx-13},${tieY-2} C${cx-30},${tieY-8} ${leftX+4},${topY+8} ${leftX},${topY} C${leftX+22},${topY-5} ${rightX-22},${topY-5} ${rightX},${topY} C${rightX-4},${topY+8} ${cx+30},${tieY-8} ${cx+13},${tieY-2} Z" fill="${shade(fill,-4)}" stroke="${stroke}" stroke-width="2"/>`;
+  for(let i=-4;i<=4;i++){
+    const x = cx+i*9.5;
+    s += `<line x1="${x.toFixed(1)}" y1="${topY+3}" x2="${(cx+i*3).toFixed(1)}" y2="${tieY-4}" stroke="${stroke}" stroke-width="1" opacity=".3"/>`;
+  }
+  return s;
+}
+function wrapHandle(cx,tieY,fill,stroke){
+  const bottomY = tieY+74;
+  return `<path d="M${cx-16},${tieY-4} C${cx-17},${tieY+18} ${cx-14},${tieY+46} ${cx-8},${bottomY-12}
+                  Q${cx},${bottomY+10} ${cx+8},${bottomY-12}
+                  C${cx+14},${tieY+46} ${cx+17},${tieY+18} ${cx+16},${tieY-4} Z"
+             fill="${shade(fill,-6)}" stroke="${stroke}" stroke-width="2.5"/>
+          <ellipse cx="${cx}" cy="${bottomY}" rx="8" ry="5" fill="${shade(fill,-20)}" opacity=".6"/>`;
+}
+function wrapSVG(design){
+  const c = WRAP_SHAPES.find(w=>w.id===design.wrapShape); if(!c) return '';
+  const geom = WRAP_GEOM[design.wrapShape]||{tieY:250,topY:150};
+  const cx=200, tieY=geom.tieY, topY=geom.topY;
+  const fillColor = design.wrapColor? colorHex(design.wrapColor):'#EDE7DE';
+  const strokeColor = shade(fillColor,-38);
+  let svg='';
+  if(c.id==='scallopWide') svg += scallopCone(cx,tieY,topY,100,300,11,16,fillColor,strokeColor);
+  else if(c.id==='scallopOpen') svg += scallopCone(cx,tieY,topY,118,282,8,20,fillColor,strokeColor);
+  else if(c.id==='fanAsym') svg += fanWrap(cx,tieY,topY,7,160,102,fillColor,strokeColor);
+  else if(c.id==='fanDense') svg += fanWrap(cx,tieY,topY,10,140,96,fillColor,strokeColor);
+  svg += pleatedSkirt(cx,tieY,fillColor,strokeColor);
+  svg += wrapHandle(cx,tieY,fillColor,strokeColor);
+  return svg;
+}
+function containerSVG(design){
+  if(design.containerType==='vase') return vaseSVG(design);
+  if(design.containerType==='wrap') return wrapSVG(design);
+  return '';
+}
+
+/* ---- ribbon: shared bow primitives ---- */
+function bowLoop(sx, w, h, dark, fill, style){
+  const path = `M0,0 C${sx*6},${-h*0.55} ${sx*w},${-h*0.85} ${sx*w},${-h*0.2} C${sx*w},${h*0.32} ${sx*10},${h*0.24} 0,0 Z`;
+  let s = `<path d="${path}" fill="${fill}" stroke="${dark}" stroke-width="1.4"/>`;
+  if(style==='ribbed'){
+    for(let i=1;i<4;i++){ const t=i/4; s+=`<line x1="${(sx*w*t*0.5).toFixed(1)}" y1="${(-h*0.1-h*0.3*t).toFixed(1)}" x2="${(sx*w*t).toFixed(1)}" y2="${(-h*0.15+h*0.35*t).toFixed(1)}" stroke="${dark}" stroke-width=".8" opacity=".4"/>`; }
+  }
+  if(style==='pleated'){
+    s='';
+    const segs=4;
+    for(let i=0;i<segs;i++){
+      const t0=i/segs, t1=(i+1)/segs;
+      const x0=sx*w*(0.25+t0*0.7), y0=-h*(0.15+t0*0.65);
+      const x1=sx*w*(0.25+t1*0.7), y1=-h*(0.15+t1*0.65);
+      s+=`<path d="M0,0 L${x0.toFixed(1)},${y0.toFixed(1)} L${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${i%2?fill:shade(fill,-10)}" stroke="${dark}" stroke-width="1"/>`;
+    }
+  }
+  return s;
+}
+function bowKnot(cx,cy,r,fill,dark,style){
+  if(style==='round') return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${dark}" stroke-width="1.5"/>`;
+  return `<rect x="${cx-r*0.9}" y="${cy-r*0.7}" width="${r*1.8}" height="${r*1.4}" rx="${r*0.3}" fill="${fill}" stroke="${dark}" stroke-width="1.5"/>`;
+}
+function bowTail(sx,cy,len,w,fill,dark,style){
+  if(style==='string'){
+    return `<line x1="${(sx*3).toFixed(1)}" y1="${cy+4}" x2="${(sx*8).toFixed(1)}" y2="${cy+len}" stroke="${fill}" stroke-width="3" stroke-linecap="round"/><circle cx="${(sx*8).toFixed(1)}" cy="${cy+len}" r="5" fill="${fill}" stroke="${dark}" stroke-width="1"/>`;
+  }
+  if(style==='pointed'){
+    return `<path d="M${sx*2},${cy+4} L${sx*(w+4)},${cy+len} L${sx*3},${cy+len*0.9} L0,${cy+10} Z" fill="${fill}" stroke="${dark}" stroke-width="1.2"/>`;
+  }
+  if(style==='ruffled'){
+    let d=`M${sx*2},${cy+4} `;
+    for(let i=1;i<=5;i++){ const t=i/5, yy=cy+4+t*len, xo=sx*(w*0.5+Math.sin(t*9)*4); d+=`L${xo.toFixed(1)},${yy.toFixed(1)} `; }
+    d+=`L${sx*-2},${cy+len} L${sx*-2},${cy+4} Z`;
+    return `<path d="${d}" fill="${fill}" stroke="${dark}" stroke-width="1"/>`;
+  }
+  if(style==='fringed'){
+    let s=`<path d="M${sx*2},${cy+4} L${sx*(w+2)},${cy+len-8} L${sx*-2},${cy+len-8} L${sx*-2},${cy+4} Z" fill="${fill}" stroke="${dark}" stroke-width="1.2"/>`;
+    for(let i=0;i<5;i++){ const xo=sx*(w*i/5); s+=`<line x1="${xo.toFixed(1)}" y1="${cy+len-8}" x2="${(xo+sx*2).toFixed(1)}" y2="${cy+len}" stroke="${dark}" stroke-width="1"/>`; }
+    return s;
+  }
+  if(style==='braided'){
+    let s='';
+    const n=6;
+    for(let i=0;i<n;i++){
+      const t0=i/n, t1=(i+1)/n, y0=cy+4+t0*len, y1=cy+4+t1*len;
+      const x0=sx*(i%2?w*0.6:w*0.2), x1=sx*((i+1)%2?w*0.6:w*0.2);
+      s+=`<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${fill}" stroke-width="4" stroke-linecap="round"/>`;
+    }
+    s+=`<circle cx="${(sx*w*0.4).toFixed(1)}" cy="${cy+len}" r="4" fill="${dark}"/>`;
+    return s;
+  }
+  return `<path d="M${sx*2},${cy+4} L${sx*(w+4)},${cy+len} L${sx*-2},${cy+len*0.9} L${sx*-2},${cy+4} Z" fill="${fill}" stroke="${dark}" stroke-width="1.2"/>`;
+}
+function rosette(cx,cy,r,fill,dark){
+  let s='';
+  for(let ring=0; ring<3; ring++){
+    const rr = r*(1-ring*0.28);
+    for(let i=0;i<6;i++){
+      const ang=i*60+ring*20;
+      s+=`<g transform="translate(${cx},${cy}) rotate(${ang})"><ellipse cx="0" cy="${-rr*0.5}" rx="${rr*0.32}" ry="${rr*0.5}" fill="${shade(fill,ring*8-8)}" stroke="${dark}" stroke-width="0.8"/></g>`;
+    }
+  }
+  s+=`<circle cx="${cx}" cy="${cy}" r="${r*0.22}" fill="${shade(fill,-15)}"/>`;
+  return s;
+}
+function heartLoop(sx,cx,cy,w,h,fill,dark){
+  return `<path d="M${cx},${cy} C${cx+sx*4},${cy-h*0.5} ${cx+sx*w*0.25},${cy-h} ${cx+sx*w*0.55},${cy-h*0.72} C${cx+sx*w*0.85},${cy-h*0.45} ${cx+sx*w*0.65},${cy-h*0.05} ${cx},${cy} Z" fill="${fill}" stroke="${dark}" stroke-width="1.3"/>`;
+}
+const BOW_PRESETS = {
+  bow1: {lw:27,lh:34,tw:8, tl:34,tail:'triangle',knot:'rect',loop:'plain'},
+  bow2: {lw:43,lh:47,tw:12,tl:45,tail:'triangle',knot:'round',loop:'plain'},
+  bow4: {noLoops:true,tail:'long',tw:5,tl:133},
+  bow5: {lw:27,lh:32,tw:11,tl:61,tail:'ruffled',knot:'rect',loop:'plain'},
+  bow7: {lw:22,lh:31,tw:6, tl:81,tail:'pointed',knot:'rect',loop:'plain'},
+  bow8: {lw:31,lh:39,tw:9, tl:34,tail:'triangle',knot:'rect',loop:'pleated'},
+  bow11:{lw:20,lh:27,tw:3, tl:51,tail:'string',knot:'rect',loop:'plain'},
+  bow13:{lw:18,lh:22,tw:6, tl:22,tail:'pointed',knot:'rect',loop:'plain'},
+  bow14:{noLoops:true,tail:'string',tw:3,tl:71},
+  bow15:{heart:true,tw:5,tl:61},
+  bow16:{lw:27,lh:34,tw:11,tl:41,tail:'fringed',knot:'rect',loop:'plain'},
+  bow17:{lw:25,lh:31,tw:9, tl:51,tail:'braided',knot:'round',loop:'plain'},
+  bow18:{roseOnly:true},
+};
+function ribbonSVG(design, tieY, cx){
+  if(!design.ribbonShape || !design.ribbonColor) return '';
+  const hex = colorHex(design.ribbonColor), dark = shade(hex,-35);
+  const p = BOW_PRESETS[design.ribbonShape] || BOW_PRESETS.bow1;
+  let out='';
+  if(p.roseOnly){
+    out += rosette(cx, tieY-14, 27, hex, dark);
+    out += bowTail(-1, tieY+10, 27, 5, hex, dark, 'pointed');
+    out += bowTail(1, tieY+10, 27, 5, hex, dark, 'pointed');
+    return out;
+  }
+  if(p.heart){
+    out += heartLoop(-1, cx, tieY, 31, 41, hex, dark);
+    out += heartLoop(1, cx, tieY, 31, 41, hex, dark);
+    out += bowKnot(cx,tieY,7,hex,dark,'round');
+    out += bowTail(-1, tieY, p.tl, p.tw, hex, dark, 'string');
+    out += bowTail(1, tieY, p.tl, p.tw, hex, dark, 'string');
+    return out;
+  }
+  if(p.noLoops){
+    out += bowKnot(cx,tieY,7,hex,dark,'round');
+    out += bowTail(-1, tieY, p.tl, p.tw, hex, dark, p.tail);
+    out += bowTail(1, tieY, p.tl, p.tw, hex, dark, p.tail);
+    return out;
+  }
+  if(p.asym){
+    out += `<g transform="translate(${cx},${tieY})">${bowLoop(-1,p.lwL,p.lh,dark,hex,p.loop)}</g>`;
+    out += `<g transform="translate(${cx},${tieY})">${bowLoop(1,p.lwR,p.lh,dark,hex,p.loop)}</g>`;
+    out += bowKnot(cx,tieY,8,hex,dark,p.knot);
+    out += bowTail(-1, tieY, p.tlL, p.tw, hex, dark, p.tail);
+    out += bowTail(1, tieY, p.tlR, p.tw, hex, dark, p.tail);
+    return out;
+  }
+  const loopScale = p.soft?1.08:1;
+  out += `<g transform="translate(${cx},${tieY}) scale(${loopScale})">${bowLoop(-1,p.lw,p.lh,dark,hex,p.loop)}</g>`;
+  out += `<g transform="translate(${cx},${tieY}) scale(${loopScale})">${bowLoop(1,p.lw,p.lh,dark,hex,p.loop)}</g>`;
+  out += bowKnot(cx,tieY,p.knot==='round'?9:8,hex,dark,p.knot);
+  out += bowTail(-1, tieY, p.tl, p.tw, hex, dark, p.tail);
+  out += bowTail(1, tieY, p.tl, p.tw, hex, dark, p.tail);
+  if(p.rose) out += rosette(cx-p.lw*0.55, tieY-p.lh*0.35, 15, hex, dark);
+  return out;
+}
+function standaloneRibbonIcon(design){
+  return `<svg viewBox="-${RIBBON_ICON_VBW/2} -80 ${RIBBON_ICON_VBW} ${RIBBON_ICON_VBH}" style="width:100%;height:100%;display:block;">${ribbonSVG(design,0,0)}</svg>`;
+}
+
+/* ================= COMPOSE ================= */
+function composeBackgroundSVG(design){
+  const a = getAnchor(design);
+  let stems='';
+  design.flowerInstances.forEach(inst=>{
+    const p = toPx(inst.x, inst.y);
+    stems += `<path id="stem-${inst.id}" d="${stemPathD(a.cx,a.tieY,p.x,p.y)}" stroke="#4C7A1E" stroke-width="4.2" fill="none" stroke-linecap="round"/>`;
+  });
+  design.greeneryInstances.forEach(inst=>{
+    const p = toPx(inst.x, inst.y);
+    stems += `<path id="gstem-${inst.id}" d="${stemPathD(a.cx,a.tieY,p.x,p.y)}" stroke="#6E9B5A" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"/>`;
+  });
+  return `<svg viewBox="${VB_X0} ${VB_Y0} ${VB_W} ${VB_H}" xmlns="http://www.w3.org/2000/svg">${defsBlock()}${stems}</svg>`;
+}
+function composeFrontSVG(design){
+  return `<svg viewBox="${VB_X0} ${VB_Y0} ${VB_W} ${VB_H}" xmlns="http://www.w3.org/2000/svg">${containerSVG(design)}</svg>`;
+}
+function collectStageItems(design){
+  const a = getAnchor(design);
+  let items=[];
+  design.greeneryInstances.forEach(g=> items.push({kind:'greenery', id:g.id, x:g.x, y:g.y, z:itemZ('greenery',g.y)}));
+  design.flowerInstances.forEach(f=> items.push({kind:'flower', id:f.id, x:f.x, y:f.y, z:itemZ('flower',f.y), scale:f.scale, typeId:f.typeId, colorId:f.colorId}));
+  if(design.ribbonShape && design.ribbonColor){
+    const rp = design.ribbonPos || toPct(a.cx, a.ribbonY);
+    items.push({kind:'ribbon', id:'ribbon', x:rp.x, y:rp.y, z:itemZ('ribbon',rp.y)});
+  }
+  items.sort((x,y)=>x.z-y.z);
+  return items;
+}
+function stageOverlayHTML(design){
+  const items = collectStageItems(design);
+  return items.map(it=>{
+    let inner='', stemAttr='', boxW='', boxH='';
+    if(it.kind==='greenery'){
+      const g=design.greeneryInstances.find(gi=>gi.id===it.id);
+      inner = standaloneGreeneryIcon(g.kind, hashStr('g'+g.seed));
+      stemAttr = `data-stem="gstem-${it.id}"`;
+      boxW = pctW(GREEN_ICON_VBW); boxH = pctH(GREEN_ICON_VBH);
+    } else if(it.kind==='flower'){
+      inner = standaloneBloomIcon(it.typeId,it.colorId,hashStr(it.id),it.scale);
+      stemAttr = `data-stem="stem-${it.id}"`;
+      boxW = pctW(BLOOM_ICON_VB*2); boxH = pctH(BLOOM_ICON_VB*2);
+    } else if(it.kind==='ribbon'){
+      inner = standaloneRibbonIcon(design);
+      boxW = pctW(RIBBON_ICON_VBW); boxH = pctH(RIBBON_ICON_VBH);
+    }
+    const selected = S.selectedItem && S.selectedItem.kind===it.kind && S.selectedItem.id===it.id;
+    const badge = selected? `<span class="del-badge" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();deleteStageItem('${it.kind}','${it.id}')">✕</span>` : '';
+    return `<div class="drag-item" data-kind="${it.kind}" data-id="${it.id}" ${stemAttr} style="left:${it.x}%;top:${it.y}%;width:${boxW}%;height:${boxH}%;z-index:${it.z};">${inner}${badge}</div>`;
+  }).join('');
+}
+function renderStageCanvas(design, interactive){
+  const overlayClick = interactive? ` onclick="handleOverlayClick(event)"` : '';
+  const trash = interactive? `<button class="trash-zone" id="trashZone" onclick="deleteSelected()" title="حذف">🗑️</button>` : '';
+  return `<div class="stage-canvas">
+      <div class="stageBg">${composeBackgroundSVG(design)}</div>
+      <div class="stageOverlay"${overlayClick}>${stageOverlayHTML(design)}</div>
+      <div class="stageFront">${composeFrontSVG(design)}</div>
+      ${trash}
+    </div>`;
+}
+function buildStaticBouquetSVG(design){
+  const a = getAnchor(design);
+  let stems='';
+  design.flowerInstances.forEach(inst=>{
+    const p = toPx(inst.x, inst.y);
+    stems += `<path d="${stemPathD(a.cx,a.tieY,p.x,p.y)}" stroke="#4C7A1E" stroke-width="4.2" fill="none" stroke-linecap="round"/>`;
+  });
+  const items = collectStageItems(design);
+  const renderIt = it=>{
+    const p = toPx(it.x, it.y);
+    if(it.kind==='greenery'){ const g=design.greeneryInstances.find(gi=>gi.id===it.id); return `<g transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})">${greeneryIconInner(g.kind, hashStr('g'+g.seed))}</g>`; }
+    if(it.kind==='flower'){ return bloomSVG(p.x,p.y,47*(it.scale||1),colorHex(it.colorId),it.typeId,hashStr(it.id)); }
+    if(it.kind==='ribbon'){ return ribbonSVG(design, p.y, p.x); }
+    return '';
+  };
+  /* container (wrap/vase) always renders above flowers/greenery, below the ribbon */
+  const behind = items.filter(it=>it.kind==='greenery'||it.kind==='flower').map(renderIt).join('');
+  const front = items.filter(it=>it.kind==='ribbon').map(renderIt).join('');
+  return `<svg viewBox="${VB_X0} ${VB_Y0} ${VB_W} ${VB_H}" xmlns="http://www.w3.org/2000/svg">${defsBlock()}${stems}${behind}${containerSVG(design)}${front}</svg>`;
+}
+
+/* ================= RENDER ROUTER ================= */
+function render(){
+  const app = document.getElementById('app');
+  let html='';
+  switch(S.screen){
+    case 'home': html = screenHome(); break;
+    case 'names': html = screenNames(); break;
+    case 'transition': html = screenTransition(); break;
+    case 'design': html = screenDesign(); break;
+    case 'finished': html = screenFinished(); break;
+    case 'compare': html = screenCompare(); break;
+    case 'voting': html = screenVoting(); break;
+    case 'results': html = screenResults(); break;
+  }
+  app.innerHTML = html;
+  if(S.screen==='design') bindStageDrag();
+  if(S.screen==='results') spawnConfetti();
+}
+
+/* ================= SCREENS ================= */
+function screenHome(){
+  return `
+  <div class="home-wrap">
+    <div class="logo-badge">💐</div>
+    <div class="home-title">صمم باقتك</div>
+    <div class="section-title">كم عدد اللاعبين؟</div>
+    <div class="count-grid">
+      ${[1,2,3,4].map(n=>`
+        <button class="count-pill ${S.playerCount===n?'active':''}" onclick="selectCount(${n})">
+          <span class="n">${n}</span><span class="l">${n===1?'لاعب واحد':n===2?'لاعبان':n===3?'ثلاثة':'أربعة'}</span>
+        </button>`).join('')}
+    </div>
+    ${S.playerCount? `<div style="margin-top:26px;"><button class="btn" onclick="goNames()">التالي</button></div>`:''}
+  </div>`;
+}
+function selectCount(n){ S.playerCount=n; render(); }
+function goNames(){
+  S.players = Array.from({length:S.playerCount}, (_,i)=>({name:'', design:null, id:i}));
+  S.screen='names'; render();
+}
+function screenNames(){
+  return `
+  <div class="home-wrap">
+    <div class="eyebrow">👥 ${S.playerCount} ${S.playerCount===1?'لاعب':'لاعبين'}</div>
+    <h2 style="margin-top:14px;font-size:26px;color:var(--purple-dark);">أدخلوا أسماءكم</h2>
+    <div class="names-form">
+      ${S.players.map((p,i)=>`
+        <div class="name-input-row">
+          <div class="name-avatar">${i+1}</div>
+          <input type="text" placeholder="اسم اللاعب ${i+1}" value="${esc(p.name)}" oninput="updateName(${i},this.value)"/>
+        </div>`).join('')}
+    </div>
+    <div class="footer-actions">
+      <button class="btn secondary" onclick="S.screen='home';render();">رجوع</button>
+      <button class="btn" onclick="startGame()">ابدأ اللعبة 🌸</button>
+    </div>
+  </div>`;
+}
+function updateName(i,v){ S.players[i].name = v; }
+function startGame(){
+  S.players.forEach((p,i)=>{ if(!p.name || !p.name.trim()) p.name = 'لاعب '+(i+1); });
+  S.currentIndex=0; S.currentDesign=freshDesign(); S.screen='transition'; render();
+}
+function screenTransition(){
+  const p = S.players[S.currentIndex];
+  return `
+  <div class="transition-wrap">
+    <div class="pass-emoji">🌷</div>
+    <div class="eyebrow">دور جديد</div>
+    <h2>دور اللاعب: ${esc(p.name)}</h2>
+    <button class="btn" onclick="beginDesign()">أنا جاهز، ابدأ التصميم 🎨</button>
+  </div>`;
+}
+function beginDesign(){ S.currentDesign = freshDesign(); S.selectedItem=null; S.screen='design'; render(); }
+
+function screenDesign(){
+  const p = S.players[S.currentIndex];
+  const d = S.currentDesign;
+  stageAnchor = getAnchor(d);
+  return `
+  <div class="design-header">
+    <div class="turn-tag">
+      <div class="avatar">${(p.name||'?')[0]}</div>
+      <div class="who"><small>الدور الحالي</small><b>${esc(p.name)}</b></div>
+    </div>
+    <div class="progress-dots">
+      ${S.players.map((_,i)=>`<span class="${i<S.currentIndex?'done':i===S.currentIndex?'now':''}"></span>`).join('')}
+    </div>
+  </div>
+
+  <div class="design-grid">
+    <div class="stage-card card">
+      ${renderStageCanvas(d, true)}
+    </div>
+
+    <div>
+      <div class="panel card">
+        <h3><span class="num">1</span> شكل الباقة</h3>
+        <div class="choice-row">
+          <button class="chip container-type ${d.containerType==='vase'?'active':''}" onclick="setContainerType('vase')">مزهرية</button>
+          <button class="chip container-type ${d.containerType==='wrap'?'active':''}" onclick="setContainerType('wrap')">تغليف باقة</button>
+        </div>
+      </div>
+
+      ${d.containerType==='vase'? `
+      <div class="panel card">
+        <h3><span class="num">2</span> اختر شكل الفازة</h3>
+        <div class="shape-grid">
+          ${VASE_SHAPES.map(c=>`
+            <button class="shape-tile ${d.vaseShape===c.id?'active':''}" onclick="setVaseShape('${c.id}')">${c.label}</button>`).join('')}
+        </div>
+      </div>`:''}
+
+      ${d.containerType==='wrap'? `
+      <div class="panel card">
+        <h3><span class="num">2</span> طريقة لف التغليف</h3>
+        <div class="shape-grid">
+          ${WRAP_SHAPES.map(c=>`
+            <button class="shape-tile ${d.wrapShape===c.id?'active':''}" onclick="setWrapShape('${c.id}')">${c.label}</button>`).join('')}
+        </div>
+      </div>`:''}
+
+      ${d.containerType==='wrap' && d.wrapShape? `
+      <div class="panel card">
+        <h3><span class="num">3</span> لون التغليف</h3>
+        <div class="choice-row">
+          ${COLOR_PALETTE.map(c=>`
+            <button class="chip dot ${d.wrapColor===c.id?'active':''}" onclick="setWrapColor('${c.id}')">
+              <span class="color-dot" style="background:${c.hex}"></span>${c.label}</button>`).join('')}
+        </div>
+      </div>`:''}
+
+      <div class="panel card">
+        <h3><span class="num">4</span> أنواع الورد</h3>
+        ${FLOWER_TYPES.map(t=>{
+          const info = d.flowers[t.id];
+          const selected = !!info;
+          return `
+          <div class="flower-block ${selected?'selected':''}">
+            <div class="fhead">
+              <button class="chip ${selected?'active':''}" onclick="toggleFlowerType('${t.id}')">${t.label}</button>
+              ${selected? `<div class="mini-stepper">
+                <button onclick="changeTypeCount('${t.id}',-1)">−</button>
+                <span>${info.count}</span>
+                <button onclick="changeTypeCount('${t.id}',1)">+</button>
+              </div>`:''}
+            </div>
+            ${selected? `<div class="flower-colors">
+              ${COLOR_PALETTE.map(c=>`
+                <button class="chip dot ${info.colorId===c.id?'active':''}" onclick="setFlowerColor('${t.id}','${c.id}')">
+                  <span class="color-dot" style="background:${c.hex}"></span>${c.label}</button>`).join('')}
+            </div>`:''}
+          </div>`;
+        }).join('')}
+      </div>
+
+      <div class="panel card">
+        <h3><span class="num">5</span> أوراق وزينة</h3>
+        <div class="choice-row">
+          ${GREENERY.map(g=>`<button class="chip ${d.greenery[g.id]?'active':''}" onclick="toggleGreenery('${g.id}')">${g.label}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="panel card">
+        <h3><span class="num">6</span> شكل الشريطة</h3>
+        <div class="choice-row">
+          ${RIBBON_SHAPES.map(r=>`<button class="chip ${d.ribbonShape===r.id?'active':''}" onclick="setRibbonShape('${r.id}')">${r.label}</button>`).join('')}
+        </div>
+      </div>
+      ${d.ribbonShape? `
+      <div class="panel card">
+        <h3><span class="num">7</span> لون الشريطة</h3>
+        <div class="choice-row">
+          ${COLOR_PALETTE.map(c=>`
+            <button class="chip dot ${d.ribbonColor===c.id?'active':''}" onclick="setRibbonColor('${c.id}')">
+              <span class="color-dot" style="background:${c.hex}"></span>${c.label}</button>`).join('')}
+        </div>
+      </div>`:''}
+
+      <div class="finish-bar">
+        <button class="btn green" onclick="finishTurn()">إنهاء الدور ✅</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function setContainerType(t){
+  const d=S.currentDesign;
+  d.containerType=t; d.vaseShape=null; d.wrapShape=null; d.wrapColor=null; d.ribbonPos=null;
+  render();
+}
+function setVaseShape(id){ S.currentDesign.vaseShape=id; render(); }
+function setWrapShape(id){ S.currentDesign.wrapShape=id; S.currentDesign.ribbonPos=null; render(); }
+function setWrapColor(id){ S.currentDesign.wrapColor=id; render(); }
+function toggleFlowerType(id){
+  const d=S.currentDesign;
+  if(d.flowers[id]!==undefined) delete d.flowers[id];
+  else d.flowers[id] = {colorId:'red', count:3};
+  regenerateFlowerInstances(d); render();
+}
+function setFlowerColor(typeId,colorId){
+  const d=S.currentDesign; d.flowers[typeId].colorId=colorId; regenerateFlowerInstances(d); render();
+}
+function changeTypeCount(typeId,delta){
+  const d=S.currentDesign;
+  d.flowers[typeId].count = Math.min(10, Math.max(1, d.flowers[typeId].count+delta));
+  regenerateFlowerInstances(d); render();
+}
+function toggleGreenery(id){
+  const d=S.currentDesign, on=!d.greenery[id];
+  d.greenery[id]=on;
+  if(on){
+    defaultGreeneryPositions(d,id).forEach(p=> d.greeneryInstances.push({id:nextId(d), kind:id, x:p.x, y:p.y, seed:Math.floor(Math.random()*9999)}));
+  } else {
+    d.greeneryInstances = d.greeneryInstances.filter(g=>g.kind!==id);
+  }
+  render();
+}
+function setRibbonShape(id){ const d=S.currentDesign; d.ribbonShape=id; if(!d.ribbonColor) d.ribbonColor='white'; render(); }
+function setRibbonColor(id){ S.currentDesign.ribbonColor=id; render(); }
+
+const FLOWER_X_MIN=15, FLOWER_X_MAX=85;
+function maxFlowerY(){ return toPct(stageAnchor.cx, stageAnchor.clusterBaseY+25).y; }
+
+/* ---- drag every stage element; tap (no movement) selects it for deletion ---- */
+function bindStageDrag(){
+  const layer = document.querySelector('.stageOverlay');
+  if(!layer) return;
+  layer.querySelectorAll('.drag-item').forEach(el=>{
+    let rect=null, startX=0, startY=0, moved=false;
+    el.addEventListener('pointerdown', e=>{
+      rect = layer.getBoundingClientRect();
+      startX=e.clientX; startY=e.clientY; moved=false;
+      el.classList.add('dragging');
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', e=>{
+      if(!rect || !el.classList.contains('dragging')) return;
+      if(Math.abs(e.clientX-startX)>4 || Math.abs(e.clientY-startY)>4) moved=true;
+      let x=((e.clientX-rect.left)/rect.width)*100, y=((e.clientY-rect.top)/rect.height)*100;
+      const kind = el.dataset.kind;
+      if(kind==='flower'||kind==='greenery'){
+        x=Math.max(FLOWER_X_MIN,Math.min(FLOWER_X_MAX,x));
+        y=Math.max(2,Math.min(maxFlowerY(),y));
+        el.style.zIndex = itemZ(kind,y);
+      } else {
+        x=Math.max(2,Math.min(98,x)); y=Math.max(2,Math.min(98,y));
+      }
+      el.style.left=x+'%'; el.style.top=y+'%';
+      if(el.dataset.stem){
+        const stemEl = document.getElementById(el.dataset.stem);
+        if(stemEl){ const p=toPx(x,y); stemEl.setAttribute('d', stemPathD(stageAnchor.cx, stageAnchor.tieY, p.x, p.y)); }
+      }
+      const trash=document.getElementById('trashZone');
+      if(trash){
+        const tr=trash.getBoundingClientRect();
+        trash.classList.toggle('hover', e.clientX>=tr.left&&e.clientX<=tr.right&&e.clientY>=tr.top&&e.clientY<=tr.bottom);
+      }
+    });
+    const end=(e)=>{
+      if(!el.classList.contains('dragging')) return;
+      el.classList.remove('dragging');
+      const trash=document.getElementById('trashZone');
+      let overTrash=false;
+      if(trash){
+        const tr=trash.getBoundingClientRect();
+        overTrash = e.clientX>=tr.left&&e.clientX<=tr.right&&e.clientY>=tr.top&&e.clientY<=tr.bottom;
+        trash.classList.remove('hover');
+      }
+      if(overTrash){ deleteStageItem(el.dataset.kind, el.dataset.id); return; }
+      if(!moved){
+        const k=el.dataset.kind, i=el.dataset.id;
+        S.selectedItem = (S.selectedItem && S.selectedItem.kind===k && S.selectedItem.id===i) ? null : {kind:k, id:i};
+        render();
+        return;
+      }
+      const x=parseFloat(el.style.left), y=parseFloat(el.style.top);
+      commitDragPosition(el.dataset.kind, el.dataset.id, x, y);
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', ()=>{ el.classList.remove('dragging'); });
+  });
+}
+function commitDragPosition(kind,id,x,y){
+  const d = S.currentDesign;
+  if(kind==='flower'){ const inst=d.flowerInstances.find(f=>f.id===id); if(inst){ inst.x=x; inst.y=y; } }
+  else if(kind==='greenery'){ const inst=d.greeneryInstances.find(g=>g.id===id); if(inst){ inst.x=x; inst.y=y; } }
+  else if(kind==='ribbon'){ d.ribbonPos={x,y}; }
+}
+function deleteStageItem(kind,id){
+  const d = S.currentDesign;
+  if(kind==='flower') d.flowerInstances = d.flowerInstances.filter(f=>f.id!==id);
+  else if(kind==='greenery') d.greeneryInstances = d.greeneryInstances.filter(g=>g.id!==id);
+  else if(kind==='ribbon'){ d.ribbonShape=null; d.ribbonColor=null; d.ribbonPos=null; }
+  S.selectedItem=null;
+  render();
+}
+function deleteSelected(){ if(S.selectedItem) deleteStageItem(S.selectedItem.kind, S.selectedItem.id); }
+function handleOverlayClick(e){
+  if(e.target.closest('.drag-item')) return;
+  S.selectedItem=null; render();
+}
+
+function finishTurn(){
+  S.players[S.currentIndex].design = JSON.parse(JSON.stringify(S.currentDesign));
+  if(S.currentIndex+1 < S.players.length){
+    S.currentIndex++; S.currentDesign = freshDesign(); S.screen='transition';
+  } else {
+    S.screen='finished';
+  }
+  render();
+}
+
+function screenFinished(){
+  return `
+  <div class="center-wrap">
+    <div style="font-size:64px;">🌼🌷🌹</div>
+    <h2 style="font-size:30px;color:var(--purple-dark);">اكتملت جميع الباقات!</h2>
+    <p style="color:var(--muted);font-weight:700;">حان وقت مقارنة الإبداعات</p>
+    <button class="btn" onclick="S.screen='compare';render();">عرض النتائج 🏆</button>
+  </div>`;
+}
+function screenCompare(){
+  return `
+  <div class="home-wrap" style="align-items:stretch;">
+    <div style="text-align:center;">
+      <div class="eyebrow">🖼️ المعرض</div>
+      <h2 style="margin-top:10px;color:var(--purple-dark);">شاهدوا كل الباقات</h2>
+    </div>
+    <div class="compare-grid">
+      ${S.players.map(p=>`
+        <div class="bouquet-card card">
+          ${renderStageCanvas(p.design, false)}
+          <div class="pname">${esc(p.name)}</div>
+          ${p.design.name? `<div class="bname">"${esc(p.design.name)}"</div>`:''}
+        </div>`).join('')}
+    </div>
+    <div class="footer-actions">
+      ${S.players.length>1
+        ? `<button class="btn yellow" onclick="startVoting()">ابدأ التصويت 🗳️</button>`
+        : `<button class="btn yellow" onclick="S.screen='results';render();">عرض التتويج 🏆</button>`}
+    </div>
+  </div>`;
+}
+function startVoting(){ S.currentVoterIndex=0; S.votes={}; S.screen='voting'; render(); }
+function screenVoting(){
+  const voter = S.players[S.currentVoterIndex];
+  const choices = S.players.filter((_,i)=>i!==S.currentVoterIndex);
+  return `
+  <div class="home-wrap" style="align-items:stretch;">
+    <div style="text-align:center;">
+      <div class="eyebrow">🗳️ دور التصويت</div>
+      <h2 style="color:var(--purple-dark);">دور اللاعب: ${esc(voter.name)} — اختر أفضل باقة (لا يمكنك التصويت لنفسك)</h2>
+    </div>
+    <div class="compare-grid">
+      ${choices.map(p=>{
+        const realIdx = S.players.indexOf(p);
+        return `<div class="bouquet-card card votable" onclick="castVote(${realIdx})">
+          ${renderStageCanvas(p.design, false)}
+          <div class="pname">${esc(p.name)}</div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+function castVote(votedIdx){
+  S.votes[S.currentVoterIndex] = votedIdx;
+  if(S.currentVoterIndex+1 < S.players.length){ S.currentVoterIndex++; } else { S.screen='results'; }
+  render();
+}
+function screenResults(){
+  const multiplayer = S.players.length>1;
+  let rows;
+  if(multiplayer){
+    const tally = S.players.map((p,i)=>({p,i,votes:0}));
+    Object.values(S.votes).forEach(votedIdx=>{ tally[votedIdx].votes++; });
+    tally.sort((a,b)=>b.votes-a.votes);
+    rows = tally.map((t,rank)=>`
+      <div class="rank-row">
+        <div class="medal">${MEDALS[rank]||'🎗️'}</div>
+        <div class="thumb-wrap">${renderStageCanvas(t.p.design, false)}</div>
+        <div class="rinfo"><b>${esc(t.p.name)}</b><small>${t.p.design.name? '"'+esc(t.p.design.name)+'"':'باقة بدون اسم'}</small></div>
+        <div class="votes">${t.votes} 🗳️</div>
+      </div>`).join('');
+  } else {
+    const p = S.players[0];
+    rows = `<div class="rank-row"><div class="medal">🏆</div><div class="thumb-wrap">${renderStageCanvas(p.design, false)}</div>
+      <div class="rinfo"><b>${esc(p.name)}</b><small>${p.design.name?'"'+esc(p.design.name)+'"':'أحسنت صنع الباقة!'}</small></div></div>`;
+  }
+  return `
+  <div class="home-wrap">
+    <div style="font-size:56px;">🎉</div>
+    <h2 style="font-size:30px;color:var(--purple-dark);">${multiplayer?'النتائج النهائية':'أحسنت!'}</h2>
+    <div class="results-list">${rows}</div>
+    <div class="footer-actions">
+      <button class="btn secondary" onclick="playAgainSame()">لعب مرة أخرى بنفس اللاعبين 🔁</button>
+      <button class="btn" onclick="returnHome()">العودة للقائمة الرئيسية 🏠</button>
+    </div>
+  </div>`;
+}
+function playAgainSame(){
+  S.players.forEach(p=>p.design=null);
+  S.votes={}; S.currentIndex=0; S.currentDesign=freshDesign();
+  S.screen='transition'; render();
+}
+function returnHome(){
+  S = {screen:'home', playerCount:0, players:[], currentIndex:0, currentDesign:freshDesign(), currentVoterIndex:0, votes:{}};
+  render();
+}
+function spawnConfetti(){
+  const colors=['#7B4FC9','#F3D96B','#A4C13F','#E8964F'];
+  for(let i=0;i<36;i++){
+    const el=document.createElement('div');
+    el.className='confetti';
+    el.style.left=Math.random()*100+'vw';
+    el.style.width=el.style.height=(6+Math.random()*6)+'px';
+    el.style.background=colors[i%colors.length];
+    el.style.animationDuration=(2.2+Math.random()*1.8)+'s';
+    el.style.animationDelay=(Math.random()*0.6)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 4600);
+  }
+}
+render();
+</script>
+</body>
+</html>
